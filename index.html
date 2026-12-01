@@ -4,132 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create Your Home Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f2ec;--panel:#fffdf9;--line:#e6ddd0;--text:#2d2a26;--muted:#7a7168;--accent:#c0673a;--accent-d:#a4532a;--soft:#f3ede4}
+:root{--ink:#161616;--ink2:#3a3a3a;--paper:#efefec;--panel:#fafaf8;--white:#fff;--line:#d6d6d2;--line2:#e6e6e2;--muted:#6f6f6b}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg)}
+html,body{margin:0;height:100%;font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:13px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
 body{display:flex;flex-direction:column;overflow:hidden}
-header{height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);gap:12px}
-.brand{display:flex;align-items:baseline;gap:10px;font-weight:600;font-size:17px;white-space:nowrap}
-.brand small{font-weight:400;color:var(--muted);font-size:13px}
-.actions{display:flex;gap:6px;align-items:center}
-button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--text);padding:7px 12px;font-size:14px}
-button:hover{background:var(--soft)}
-button:disabled{opacity:.4;cursor:default}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-button.primary:hover{background:var(--accent-d)}
-.sep{width:1px;height:26px;background:var(--line);margin:0 4px}
-#tabs{height:44px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;position:relative}
-.tab{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid transparent;cursor:pointer;font-size:14px;white-space:nowrap;user-select:none}
-.tab:hover{background:var(--soft)}
-.tab.on{background:#fff;border-color:var(--line);font-weight:600}
-.tab .x{border:0;background:none;padding:0 4px;font-size:16px;color:var(--muted);line-height:1}
-.tab .x:hover{color:#b3261e;background:none}
-#addRoom{font-size:13px;padding:5px 10px;white-space:nowrap}
-#addMenu{position:fixed;display:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:20;min-width:190px}
-#addMenu button{display:block;width:100%;text-align:left;border:0;margin:1px 0}
-main{flex:1;display:flex;min-height:0}
-aside{width:262px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px}
-#search{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#fff}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:6px 2px;list-style:none;display:flex;justify-content:space-between}
-summary::after{content:'▾';transition:transform .15s}
-details:not([open]) summary::after{transform:rotate(-90deg)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 0 6px}
-.card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;font-size:12.5px;text-align:center;line-height:1.2}
-.card span{font-size:21px;line-height:1}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin:6px 0}
-.row input[type=range]{width:110px}
-.row input[type=text]{width:130px;font:inherit;font-size:13px;padding:5px 7px;border:1px solid var(--line);border-radius:6px}
-select{font:inherit;font-size:13px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;max-width:140px}
-input[type=color]{width:42px;height:28px;border:1px solid var(--line);border-radius:6px;padding:0;background:#fff;cursor:pointer}
-.wide{width:100%;margin-top:6px;font-size:13px}
-.note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:1px solid var(--line);border-radius:2px;padding:6px 10px}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
+header{height:46px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 14px;background:var(--ink);color:#f0f0ec}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand b{font-weight:500;font-size:14px;letter-spacing:.01em}
+.brand .ver{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8d8d88;padding-left:10px;border-left:1px solid #3a3a3a}
+.actions{display:flex;align-items:center;gap:2px}
+header button{border:0;color:#e9e9e4;padding:7px 11px}
+header button:hover{background:#2a2a2a}
+header button:disabled:hover{background:none}
+header .k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8d8d88;margin-left:6px}
+header .primary{background:#f0f0ec;color:var(--ink);margin-left:6px}
+header .primary:hover{background:#fff}
+.sep{width:1px;height:20px;background:#3a3a3a;margin:0 6px}
+#tabs{height:38px;flex-shrink:0;display:flex;align-items:stretch;padding:0 6px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{display:flex;align-items:center;gap:8px;padding:0 12px;cursor:pointer;white-space:nowrap;user-select:none;border-bottom:2px solid transparent;color:var(--muted)}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+.tab .x{border:0;padding:0 2px;font-size:14px;line-height:1;color:var(--muted)}
+.tab .x:hover{color:#c62828}
+#addRoom{border:0;color:var(--muted);padding:0 12px;white-space:nowrap}
+#addRoom:hover{color:var(--ink)}
+#addMenu{position:fixed;display:none;background:var(--white);border:1px solid var(--ink);padding:4px 0;z-index:20;min-width:180px}
+#addMenu button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:8px 14px}
+#addMenu button:hover{background:var(--paper)}
+main{flex:1;display:flex;min-height:0;position:relative}
+#left{width:276px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;padding:10px 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:13px;color:var(--muted);margin-left:10px}
+details[open] summary::after{content:'\2212'}
+summary .cnt{margin-left:auto;color:var(--muted)}
+.form{padding:2px 14px 12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0;color:var(--muted)}
+.row input[type=text]{width:150px;font:inherit;color:var(--ink);padding:5px 7px;border:1px solid var(--line);border-radius:2px;background:var(--white)}
+.rg{display:flex;align-items:center;gap:8px}.rg input{width:100px}
+.rg b{font-weight:400;color:var(--ink);min-width:42px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12px}
+input[type=range]{accent-color:var(--ink)}
+select{font:inherit;color:var(--ink);padding:5px 6px;border:1px solid var(--line);border-radius:2px;background:var(--white);width:150px}
+input[type=color]{width:150px;height:26px;border:1px solid var(--line);border-radius:2px;padding:2px;background:var(--white);cursor:pointer}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.searchwrap{padding:10px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+#search{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:2px;background:var(--white)}
+#search:focus,.row input:focus,select:focus{outline:none;border-color:var(--ink)}
+.grid{padding:0 6px 8px}
+.card{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:8px;border:0;border-radius:0;padding:7px 8px;text-align:left;border-top:1px solid var(--line2)}
+.card:first-child{border-top:0}
+.card:hover{background:var(--white);box-shadow:inset 2px 0 0 var(--ink)}
+.card .dim{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap}
 #stage{flex:1;position:relative;min-width:0;min-height:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
-#sel{position:absolute;top:12px;right:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;width:232px;box-shadow:0 6px 20px rgba(0,0,0,.08);display:none;max-height:calc(100% - 70px);overflow-y:auto}
-#sel .name{font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-#sel .name button{padding:2px 8px}
-#sel .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
-#sel .btns button{font-size:13px;padding:6px}
-.danger{color:#b3261e}
-#hint{position:absolute;left:12px;bottom:12px;background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--muted);max-width:470px;line-height:1.5}
-#views{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
-#toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#2d2a26;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#hint{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 140px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:var(--ink2);background:rgba(250,250,248,.88);padding:5px 8px;border:1px solid var(--line)}
+#views{position:absolute;right:10px;bottom:10px;display:flex;background:var(--white);border:1px solid var(--ink)}
+#views button{border:0;border-radius:0;padding:5px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+#views button.on{background:var(--ink);color:#fff}
+#toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:#f0f0ec;padding:7px 12px;font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 #toast.show{opacity:1}
 #err{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted)}
-@media (max-width:760px){
+#inspector{width:248px;flex-shrink:0;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto}
+.ihead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2)}
+.ihead button{font-size:11px;padding:2px 6px;border:0;color:var(--muted);text-transform:none;letter-spacing:0}
+#inspEmpty{padding:14px;color:var(--muted);line-height:1.8}
+#inspEmpty .mono{display:inline-block;min-width:58px;color:var(--ink)}
+#sel{display:none;padding:12px 14px}
+.iname{font-size:16px;font-weight:500;margin-bottom:10px}
+dl.read{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 12px;font-size:12px}
+dl.read dt{color:var(--muted)}dl.read dd{margin:0;text-align:right}
+.btns{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-bottom:10px;background:var(--white)}
+.btns button{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:8px 6px}
+.btns button:nth-child(odd){border-right:1px solid var(--line)}
+.btns button:nth-last-child(-n+2){border-bottom:0}
+.btns button:hover{background:var(--paper)}
+.danger{color:#c62828}
+#sel input[type=color],#sel select{width:120px}
+#personBox{display:none;border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
+@media (max-width:1000px){
+ #inspector{position:absolute;right:8px;top:8px;width:232px;max-height:calc(100% - 60px);border:1px solid var(--ink);display:none;z-index:5}
+ #inspector.active{display:block}
+}
+@media (max-width:720px){
  main{flex-direction:column-reverse}
- aside{width:100%;height:220px;border-right:0;border-top:1px solid var(--line)}
- .grid{grid-template-columns:repeat(4,1fr)}
- .brand small,.lbl{display:none}
- #hint{display:none}
- #sel{width:200px}
+ #left{width:100%;height:42%;border-right:0;border-top:1px solid var(--line)}
+ .brand .ver,.k,#hint{display:none}
+ header button{padding:7px 8px}
 }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">Create Your Home Design <small>Evini 3D olarak tasarla</small></div>
+  <div class="brand">
+    <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 10.5 11 4l8 6.5V19H3z"/><path d="M9 19v-5h4v5"/></svg>
+    <b>Create Your Home Design</b><span class="ver">3D planlayıcı</span>
+  </div>
   <div class="actions">
-    <button id="btnUndo" title="Geri al (Ctrl+Z)">↶ <span class="lbl">Geri al</span></button>
-    <button id="btnRedo" title="Yinele (Ctrl+Y)">↷</button>
-    <div class="sep"></div>
-    <button id="btnSave" title="Tasarımı bu tarayıcıya kaydet">💾 <span class="lbl">Kaydet</span></button>
-    <button id="btnPng" class="primary" title="Görünümü PNG olarak indir">⬇️ <span class="lbl">PNG indir</span></button>
+    <button id="btnUndo" title="Geri al (Ctrl+Z)">Geri al<span class="k">Ctrl Z</span></button>
+    <button id="btnRedo" title="Yinele (Ctrl+Y)">Yinele</button>
+    <span class="sep"></span>
+    <button id="btnSave" title="Tasarımı bu tarayıcıya kaydet">Kaydet</button>
+    <button id="btnPng" class="primary" title="Görünümü PNG olarak indir">PNG indir</button>
   </div>
 </header>
 <div id="tabs"></div>
 <div id="addMenu"></div>
 <main>
-  <aside>
-    <details open id="roomPanel">
-      <summary>Oda ayarları</summary>
-      <div class="row"><span>Oda adı</span><input type="text" id="roomName" maxlength="24"></div>
-      <div class="row"><span>Genişlik <b id="wVal"></b></span><input type="range" id="roomW" min="3" max="14" step="0.5"></div>
-      <div class="row"><span>Derinlik <b id="dVal"></b></span><input type="range" id="roomD" min="3" max="12" step="0.5"></div>
-      <div class="row"><span>Duvar rengi</span><input type="color" id="wallColor"></div>
-      <div class="row"><span>Zemin</span>
-        <select id="floorStyle">
-          <option value="parke-acik">Açık parke</option>
-          <option value="parke-koyu">Koyu parke</option>
-          <option value="fayans">Fayans</option>
-          <option value="mermer">Mermer</option>
-          <option value="beton">Beton</option>
-          <option value="halifleks">Halıfleks</option>
-        </select>
+  <aside id="left">
+    <details open>
+      <summary><span>Alan ayarları</span></summary>
+      <div class="form">
+        <label class="row"><span>Ad</span><input type="text" id="roomName" maxlength="24"></label>
+        <label class="row"><span>Genişlik</span><span class="rg"><input type="range" id="roomW" min="3" max="20" step="0.5"><b id="wVal"></b></span></label>
+        <label class="row"><span>Derinlik</span><span class="rg"><input type="range" id="roomD" min="3" max="16" step="0.5"><b id="dVal"></b></span></label>
+        <label class="row"><span>Duvar</span><input type="color" id="wallColor"></label>
+        <label class="row"><span>Zemin</span>
+          <select id="floorStyle">
+            <option value="parke-acik">Açık parke</option>
+            <option value="parke-koyu">Koyu parke</option>
+            <option value="fayans">Fayans</option>
+            <option value="mermer">Mermer</option>
+            <option value="beton">Beton</option>
+            <option value="halifleks">Halıfleks</option>
+            <option value="cim">Çim</option>
+            <option value="tas">Taş döşeme</option>
+            <option value="deck">Ahşap deck</option>
+          </select>
+        </label>
+        <div class="btnrow"><button id="btnSample">Örnek eşyalar</button><button id="btnClear">Boşalt</button></div>
       </div>
-      <button class="wide" id="btnSample">Örnek eşyaları yükle</button>
-      <button class="wide" id="btnClear">Odayı boşalt</button>
     </details>
-    <input id="search" type="search" placeholder="Eşya ara: buzdolabı, araba…" style="margin-top:10px">
+    <div class="searchwrap"><input id="search" type="search" placeholder="Eşya ara"></div>
     <div id="palette"></div>
   </aside>
   <div id="stage">
     <div id="err">3D görünüm yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</div>
-    <div id="sel">
-      <div class="name"><span id="selName"></span><button id="selClose" title="Seçimi kaldır">✕</button></div>
-      <div class="btns">
-        <button id="rotL">⟲ Döndür</button><button id="rotR">⟳ Döndür</button>
-        <button id="upB">↑ Yükselt</button><button id="downB">↓ Alçalt</button>
-        <button id="smallB">− Küçült</button><button id="bigB">+ Büyüt</button>
-        <button id="dupB">⧉ Kopyala</button><button id="delB" class="danger">🗑 Sil</button>
-      </div>
-      <div class="row"><span id="colLbl">Renk</span><input type="color" id="selColor"></div>
-      <div id="personBox" style="display:none">
-        <div class="row"><span>Hareket</span><select id="poseSel"></select></div>
-        <div class="row"><span>Ten rengi</span><select id="skinSel">
-          <option value="#f3d2b3">Açık</option><option value="#e0ac84">Buğday</option><option value="#c68b59">Esmer</option><option value="#8d5524">Kahverengi</option><option value="#5c3a21">Koyu</option>
-        </select></div>
-        <div class="row"><span>Pantolon</span><input type="color" id="pantsCol"></div>
-        <div class="row"><span>Saç</span><input type="color" id="hairCol"></div>
-        <div class="note">Kişiyi kanepe, sandalye, yatak, klozet, küvet, ocak, lavabo, tezgah ya da arabanın üstüne bırak; hareketi eşyaya göre kendiliğinden ayarlanır. Sandalyenin önünde masa varsa yemek yer, bilgisayar masası varsa çalışır.</div>
-      </div>
-    </div>
-    <div id="hint">Eşyayı sürükleyerek taşı · Boş alanı sürükleyerek döndür · Sağ tık ile kaydır · Tekerlek ile yakınlaş · <b>R</b> döndür · <b>Del</b> sil · <b>Ctrl+Z</b> geri al</div>
-    <div id="views"><button id="v3d">3B görünüm</button><button id="vTop">Üstten</button></div>
+    <div id="hint" class="mono">sürükle: taşı · boş alan: döndür · sağ tık: kaydır · tekerlek: yakınlaş</div>
+    <div id="views"><button id="v3d" class="on">3B</button><button id="vTop">Plan</button></div>
     <div id="toast"></div>
   </div>
+  <aside id="inspector">
+    <div class="ihead"><span>Seçim</span><button id="selClose" title="Seçimi kaldır">Kapat</button></div>
+    <div id="inspEmpty">Düzenlemek için sahnede bir eşyaya tıkla.<br><br>
+      <span class="mono">R</span>döndür<br><span class="mono">Del</span>sil<br><span class="mono">Ctrl D</span>kopyala<br><span class="mono">Ctrl Z</span>geri al<br><span class="mono">Esc</span>seçimi bırak</div>
+    <div id="sel">
+      <div id="selName" class="iname"></div>
+      <dl class="read mono"><dt>X</dt><dd id="rX"></dd><dt>Z</dt><dd id="rZ"></dd><dt>Açı</dt><dd id="rR"></dd><dt>Yükseklik</dt><dd id="rY"></dd><dt>Ölçek</dt><dd id="rS"></dd></dl>
+      <div class="btns">
+        <button id="rotL">Sola döndür</button><button id="rotR">Sağa döndür</button>
+        <button id="upB">Yükselt</button><button id="downB">Alçalt</button>
+        <button id="smallB">Küçült</button><button id="bigB">Büyüt</button>
+        <button id="dupB">Kopyala</button><button id="delB" class="danger">Sil</button>
+      </div>
+      <label class="row"><span id="colLbl">Renk</span><input type="color" id="selColor"></label>
+      <div id="personBox">
+        <label class="row"><span>Hareket</span><select id="poseSel"></select></label>
+        <label class="row"><span>Ten</span><select id="skinSel">
+          <option value="#f3d2b3">Açık</option><option value="#e0ac84">Buğday</option><option value="#c68b59">Esmer</option><option value="#8d5524">Kahverengi</option><option value="#5c3a21">Koyu</option>
+        </select></label>
+        <label class="row"><span>Pantolon</span><input type="color" id="pantsCol"></label>
+        <label class="row"><span>Saç</span><input type="color" id="hairCol"></label>
+        <div class="note">Kişiyi bir koltuğa, yatağa, şezlonga, salıncağa, ocağa, mangala, lavaboya ya da arabaya bırak; hareketi eşyaya göre ayarlanır.</div>
+      </div>
+    </div>
+  </aside>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -150,7 +197,10 @@ const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:tru
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 stage.prepend(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#cfe6f5');
+const scene=new THREE.Scene();
+scene.background=(()=>{const c=document.createElement('canvas');c.width=2;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);
+  g.addColorStop(0,'#9db8cf');g.addColorStop(.6,'#d5dfe3');g.addColorStop(1,'#e1e6e2');x.fillStyle=g;x.fillRect(0,0,2,256);return new THREE.CanvasTexture(c)})();
+scene.fog=new THREE.Fog('#dde3e0',40,120);
 const camera=new THREE.PerspectiveCamera(50,1,0.1,200);
 scene.add(new THREE.HemisphereLight(0xffffff,0x8a7a66,0.55));
 scene.add(new THREE.AmbientLight(0xffffff,0.2));
@@ -200,7 +250,7 @@ const skyMat=new THREE.MeshBasicMaterial({map:skyTex});
 
 /* ================= Katalog ================= */
 const C1='Oturma ve yatak',C2='Masa ve depolama',C3='Elektronik',C4='Mutfak',C5='Banyo',C6='Garaj',C7='Dekor, pencere ve kapı',C8='İnsanlar ve hayvanlar';
-const CATS=[C8,C1,C2,C3,C4,C5,C6,C7];
+const C9='Bahçe';const CATS=[C1,C2,C3,C4,C5,C6,C9,C7,C8];
 const sit=(x,y,z,rot=0)=>({x,y,z,rot,pose:'sit'});
 function cabinet(g,w,c,top){box(g,w,0.08,0.56,'#2a2a2a',0,0,-0.02);box(g,w,0.78,0.6,c,0,0.08,0);box(g,w+0.02,0.04,0.62,top,0,0.86,0.01)}
 function doorLines(g,w,h,y,z,c,n=2){for(let i=1;i<n;i++)box(g,0.008,h,0.008,c,-w/2+w*i/n,y,z)}
@@ -453,6 +503,39 @@ rug:{name:'Halı',icon:'🟥',cat:C7,color:'#b5544a',build(g,c){
 roundRug:{name:'Yuvarlak halı',icon:'⭕',cat:C7,color:'#5e7fa3',build(g,c){
   cyl(g,1,1,0.008,c,0,0.001,0,48);cyl(g,0.8,0.8,0.01,tint(c,.45),0,0.001,0,48);cyl(g,0.65,0.65,0.012,c,0,0.001,0,48);noShadow(g);}},
 
+/* --- Bahçe --- */
+tree:{name:'Ağaç',cat:C9,color:'#5b8c3a',build(g,c){cyl(g,0.12,0.18,1.7,'#6b4a2f');ball(g,0.95,c,0,2.3,0);ball(g,0.75,tint(c,.1),0.55,2.0,0.25);ball(g,0.7,tint(c,-.1),-0.5,2.1,-0.2);ball(g,0.65,tint(c,.15),0.1,2.95,0.05)}},
+pine:{name:'Çam ağacı',cat:C9,color:'#2f6b3a',build(g,c){cyl(g,0.1,0.14,0.8,'#5a3f2a');[[1.0,1.3,0.6],[0.8,1.1,1.3],[0.55,0.9,1.95]].forEach(([r,h,y],i)=>mesh(g,new THREE.ConeGeometry(r,h,14),i%2?tint(c,.08):c,0,y+h/2,0))}},
+bush:{name:'Çalı',cat:C9,color:'#4e8a3a',build(g,c){ball(g,0.38,c,0,0.3,0);ball(g,0.3,tint(c,.1),0.3,0.25,0.1);ball(g,0.3,tint(c,-.08),-0.28,0.24,-0.05)}},
+hedge:{name:'Çit bitkisi',cat:C9,color:'#3f7a33',build(g,c){box(g,2,0.9,0.5,c);for(let i=0;i<5;i++)ball(g,0.25,tint(c,.06),-0.8+i*0.4,0.9,0,1,0.45,1)}},
+flowerBed:{name:'Çiçek tarhı',cat:C9,color:'#8a6a4a',build(g,c){box(g,1.6,0.22,0.6,c);box(g,1.5,0.02,0.5,'#4a3424',0,0.2,0);const r=rng(3),fc=['#e8505b','#f6c445','#ffffff','#b06ad9','#ff8fab'];
+  for(let i=0;i<14;i++){const x=-0.65+(i%7)*0.215,z=i<7?-0.12:0.12;cyl(g,0.008,0.008,0.18,'#3d7322',x,0.22,z,6);ball(g,0.045,fc[(r()*fc.length)|0],x,0.42,z)}}},
+vegGarden:{name:'Sebze bahçesi',cat:C9,color:'#6b4a2f',build(g,c){box(g,2,0.15,1.2,c);for(let r=0;r<3;r++)for(let i=0;i<6;i++){ball(g,0.09,'#4f8a2b',-0.85+i*0.34,0.2,-0.4+r*0.4,1,0.7,1);if((i+r)%3===0)ball(g,0.035,'#d63a2f',-0.8+i*0.34,0.26,-0.36+r*0.4)}}},
+fence:{name:'Ahşap çit (2 m)',cat:C9,color:'#c9a57a',build(g,c){for(let i=0;i<5;i++)box(g,0.08,1.05,0.08,tint(c,-.2),-0.96+i*0.48,0,0);
+  for(const y of[0.25,0.75])box(g,2,0.07,0.03,c,0,y,-0.05);for(let i=0;i<16;i++)box(g,0.08,0.95,0.02,c,-0.9+i*0.12,0.02,0.02)}},
+stonePath:{name:'Taş yol',cat:C9,color:'#b7b1a6',build(g,c){for(let i=0;i<5;i++)cyl(g,0.28+((i*7)%3)*0.03,0.3,0.04,i%2?c:tint(c,-.08),i%2?0.12:-0.1,0,-1+i*0.5,10);noShadow(g)}},
+pool:{name:'Havuz',cat:C9,color:'#3fa7d6',build(g,c){const st='#e9e4da';box(g,4.4,0.08,0.2,st,0,0,-1.1);box(g,4.4,0.08,0.2,st,0,0,1.1);box(g,0.2,0.08,2.0,st,-2.1,0,0);box(g,0.2,0.08,2.0,st,2.1,0,0);
+  box(g,4.0,0.01,2.0,'#1f5f8a',0,0,0);box(g,4.0,0.02,2.0,mat(c,{transparent:true,opacity:.8,roughness:.05,emissive:c,emissiveIntensity:.2}),0,0.04,0);
+  for(const x of[1.5,1.8]){rod(g,[x,0,0.95],[x,0.55,0.95],0.018,metalMat);rod(g,[x,0.55,0.95],[x,0.55,1.15],0.018,metalMat)}}},
+bbq:{name:'Mangal',cat:C9,color:'#222222',anchors:[{x:0,y:0,z:0.62,rot:PI,pose:'cook'}],build(g,c){legs(g,0.4,0.3,0.62,'#333',0.015);
+  const b=mesh(g,new THREE.SphereGeometry(0.3,20,10,0,PI*2,PI/2,PI/2),mat(c,{side:THREE.DoubleSide}),0,0.85,0);b.scale.set(1,0.8,0.8);
+  box(g,0.45,0.01,0.35,glow('#ff6a2a',.8),0,0.8,0);box(g,0.56,0.01,0.44,'#777',0,0.84,0);
+  const lid=mesh(g,new THREE.SphereGeometry(0.3,20,10,0,PI*2,0,PI/2),mat(c,{side:THREE.DoubleSide}),0,0.86,-0.12);lid.scale.set(1,0.7,0.8);lid.rotation.x=-1.1;
+  box(g,0.35,0.02,0.3,'#8b6a48',0.45,0.8,0)}},
+parasolTable:{name:'Şemsiyeli masa',cat:C9,color:'#c8553d',tag:'table',build(g,c){cyl(g,0.22,0.25,0.04,'#e0e0e0',0,0,0,20);cyl(g,0.025,0.025,2.15,'#ddd',0,0.04,0,8);
+  cyl(g,0.5,0.5,0.04,'#f2f2f2',0,0.7,0,32);for(let i=0;i<3;i++){const a=i/3*PI*2;rod(g,[Math.cos(a)*0.4,0,Math.sin(a)*0.4],[0,0.7,0],0.015,'#ddd')}
+  mesh(g,new THREE.ConeGeometry(1.3,0.45,16,1,true),mat(c,{side:THREE.DoubleSide}),0,2.15,0)}},
+gardenChair:{name:'Bahçe sandalyesi',cat:C9,color:'#f4f4f4',anchors:[sit(0,0.48,-0.02)],build(g,c){legs(g,0.42,0.42,0.43,c,0.022);box(g,0.48,0.05,0.48,c,0,0.43,0);box(g,0.48,0.45,0.04,c,0,0.48,-0.22);for(const x of[-0.23,0.23])box(g,0.03,0.04,0.45,c,x,0.65,0)}},
+sunLounger:{name:'Şezlong',cat:C9,color:'#3f8fbf',anchors:[{x:0,y:0.4,z:0.88,pose:'lie'}],build(g,c){legs(g,0.6,1.7,0.28,'#d9d9d9',0.02);box(g,0.66,0.06,1.9,'#e8e8e8',0,0.28,0);box(g,0.6,0.06,1.85,c,0,0.34,0);box(g,0.5,0.08,0.3,tint(c,.3),0,0.4,-0.75)}},
+gardenBench:{name:'Bahçe bankı',cat:C9,color:'#7a5534',anchors:[sit(-0.4,0.47,0.02),sit(0.4,0.47,0.02)],build(g,c){for(const x of[-0.65,0.65]){box(g,0.06,0.45,0.45,'#2f2f2f',x,0,0);box(g,0.06,0.45,0.06,'#2f2f2f',x,0.45,-0.2)}
+  for(let i=0;i<4;i++)box(g,1.4,0.03,0.09,c,0,0.43,-0.15+i*0.11);for(let i=0;i<3;i++)box(g,1.4,0.08,0.025,c,0,0.55+i*0.12,-0.21)}},
+swing:{name:'Salıncak',cat:C9,color:'#c0392b',anchors:[sit(0,0.5,-0.02)],build(g,c){const w='#8b6a48';for(const x of[-0.9,0.9]){rod(g,[x,0,-0.6],[x,2.1,0],0.05,w);rod(g,[x,0,0.6],[x,2.1,0],0.05,w)}
+  rod(g,[-0.95,2.1,0],[0.95,2.1,0],0.05,w);for(const x of[-0.25,0.25])rod(g,[x,2.08,0],[x,0.48,0],0.008,'#dddddd');box(g,0.6,0.04,0.3,c,0,0.46,0)}},
+gardenLamp:{name:'Bahçe lambası',cat:C9,color:'#2b2b2b',build(g,c){cyl(g,0.08,0.1,0.05,c);cyl(g,0.02,0.02,0.9,c,0,0.05,0,8);ball(g,0.09,glow('#fff1c4',.9),0,1.02,0);cyl(g,0.11,0.05,0.04,c,0,1.1,0,12)}},
+doghouse:{name:'Köpek kulübesi',cat:C9,color:'#b5653a',build(g,c){box(g,0.8,0.6,1.0,c);for(const s of[-1,1]){const r=box(g,0.56,0.04,1.1,'#5a4030',s*0.2,0.72,0);r.rotation.z=-s*0.6}
+  box(g,0.34,0.42,0.01,'#2a1d14',0,0.05,0.505)}},
+shed:{name:'Bahçe kulübesi',cat:C9,color:'#7a9a86',build(g,c){box(g,2,1.9,1.6,c);box(g,0.8,1.6,0.02,'#5a4030',0.3,0,0.81);box(g,0.5,0.4,0.02,glassMat,-0.5,1.0,0.81);
+  for(const s of[-1,1]){const r=box(g,1.25,0.06,1.8,'#4a3b32',s*0.55,2.1,0);r.rotation.z=-s*0.5}}},
 /* --- İnsanlar ve hayvanlar --- */
 man:{name:'Adam',icon:'🧍',cat:C8,color:'#3d7ab8',person:'man',pants:'#2f3b52',hair:'#3b2a1d',build(g,c,d){buildPerson(g,c,d,'man')}},
 woman:{name:'Kadın',icon:'🧍‍♀️',cat:C8,color:'#c0506b',person:'woman',pants:'#3a3550',hair:'#6b3e1f',build(g,c,d){buildPerson(g,c,d,'woman')}},
@@ -550,6 +633,7 @@ const ROOM_TYPES={
   mutfak:{label:'Mutfak',icon:'🍳',w:7,d:5,wall:'#f3eee4',floor:'fayans',open:[C4,C2]},
   banyo:{label:'Banyo / lavabo',icon:'🛁',w:4.5,d:3.5,wall:'#e3eef1',floor:'mermer',open:[C5]},
   garaj:{label:'Garaj',icon:'🚗',w:10,d:7,wall:'#d9d6d0',floor:'beton',open:[C6]},
+  bahce:{label:'Bahçe',w:12,d:10,wall:'#ffffff',floor:'cim',outdoor:true,open:[C9]},
 };
 const SAMPLES={
   salon:()=>[{type:'rug',x:0,z:0.5},{type:'tvUnit',x:0,z:-2.77},{type:'tv',x:0,z:-2.8},
@@ -574,6 +658,15 @@ const SAMPLES={
   banyo:()=>[{type:'bathtub',x:-1.3,z:-1.34},{type:'toilet',x:0.35,z:-1.37},{type:'bathSink',x:1.5,z:-1.5},
     {type:'mirror',x:1.5,z:-99},{type:'towelRack',x:-1.2,z:-99,y:1.3},{type:'washer',x:1.94,z:0.6,rot:-PI/2},
     {type:'bathMat',x:-1.3,z:-0.55},{type:'plant',x:-1.9,z:1.3}],
+  bahce:()=>{const f=[];for(let x=-5;x<=5;x+=2)f.push({type:'fence',x,z:-4.95});
+    for(const z of[-4,-2,0,2])f.push({type:'fence',x:-5.95,z,rot:PI/2},{type:'fence',x:5.95,z,rot:-PI/2});
+    return f.concat([{type:'pool',x:2,z:-1.6},{type:'sunLounger',x:1.0,z:1.3},{type:'sunLounger',x:2.4,z:1.3},
+    {type:'parasolTable',x:-2.6,z:1.4},{type:'gardenChair',x:-2.6,z:0.55},{type:'gardenChair',x:-2.6,z:2.25,rot:PI},
+    {type:'bbq',x:-4.6,z:-3.6},{type:'tree',x:-4.4,z:-0.8},{type:'pine',x:4.9,z:-4.0},{type:'bush',x:5.0,z:3.8},{type:'bush',x:-5.0,z:4.0},
+    {type:'flowerBed',x:-1.0,z:-4.4},{type:'flowerBed',x:0.8,z:-4.4},{type:'vegGarden',x:2.6,z:-4.1},{type:'stonePath',x:0.2,z:3.6},
+    {type:'doghouse',x:4.8,z:0.2,rot:-PI/2},{type:'dog',x:4.0,z:0.7,rot:-2},{type:'gardenLamp',x:-1.2,z:4.3},{type:'gardenLamp',x:1.6,z:4.3},
+    {type:'swing',x:-4.4,z:2.8,rot:PI/2},
+    {type:'woman',x:1.0,z:2.18,pose:'lie',seatY:0.4},{type:'man',x:-4.6,z:-2.98,rot:PI,pose:'cook'},{type:'child',x:-4.42,z:2.8,rot:PI/2,pose:'sit',seatY:0.5}]);},
   garaj:()=>[{type:'car',x:-2.5,z:0.4},{type:'bicycle',x:0.4,z:-3.0,rot:PI/2},{type:'motorcycle',x:1.2,z:0.9,rot:0.4},
     {type:'workbench',x:3.0,z:-3.14},{type:'pegboard',x:3.0,z:-99},{type:'toolbox',x:2.4,z:-3.14,y:0.87},
     {type:'metalShelf',x:4.73,z:-2.6,rot:-PI/2},{type:'boxes',x:1.8,z:-3.1},{type:'tires',x:4.3,z:2.7},
@@ -616,48 +709,63 @@ function floorTex(style){
     for(let k=0;k<26;k++){x.strokeStyle=`rgba(120,120,130,${0.08+r()*0.12})`;x.lineWidth=0.6+r()*1.5;x.beginPath();let px=r()*512,py=r()*512;x.moveTo(px,py);
       for(let s=0;s<8;s++){px+=(r()-.3)*60;py+=(r()-.5)*60;x.lineTo(px,py)}x.stroke()}
     x.strokeStyle='rgba(0,0,0,.12)';x.lineWidth=2;for(let i=0;i<=2;i++){x.beginPath();x.moveTo(i*256,0);x.lineTo(i*256,512);x.moveTo(0,i*256);x.lineTo(512,i*256);x.stroke()}
+  }else if(style==='cim'){
+    x.fillStyle='#6e9a47';x.fillRect(0,0,512,512);
+    for(let i=0;i<9000;i++){const v=r();x.strokeStyle=v<.33?'#5f8a3c':v<.66?'#7fae55':'#8cba5e';x.lineWidth=1.2;const px=r()*512,py=r()*512;x.beginPath();x.moveTo(px,py);x.lineTo(px+(r()-.5)*4,py-4-r()*6);x.stroke()}
+  }else if(style==='tas'){
+    x.fillStyle='#8f8a82';x.fillRect(0,0,512,512);
+    for(let j=0;j<4;j++)for(let i=-1;i<4;i++){const v=165+(r()*35|0);x.fillStyle=`rgb(${v},${v-4},${v-10})`;x.fillRect(i*128+(j%2?64:0)+3,j*128+3,122,122)}noise(5000,.05);
+  }else if(style==='deck'){
+    for(let i=0;i<8;i++){const v=0.85+r()*0.25;x.fillStyle=`rgb(${156*v|0},${118*v|0},${84*v|0})`;x.fillRect(0,i*64,512,60);x.fillStyle='#3b2d22';x.fillRect(0,i*64+60,512,4)}
+    for(let k=0;k<200;k++){x.strokeStyle='rgba(0,0,0,.06)';const yy=r()*512;x.beginPath();x.moveTo(r()*512,yy);x.lineTo(r()*512,yy+(r()-.5)*2);x.stroke()}
   }else if(style==='beton'){x.fillStyle='#b5b2ac';x.fillRect(0,0,512,512);noise(9000,.06);}
   else{x.fillStyle='#7f8794';x.fillRect(0,0,512,512);noise(14000,.08);}
   const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();
   return texCache[style]=t;
 }
 function applyFloor(){const t=floorTex(R.floor);t.repeat.set(R.w/2,R.d/2);floorMat.map=t;floorMat.needsUpdate=true}
+const groundMat=new THREE.MeshStandardMaterial({color:'#93ab72',roughness:1});
 function buildRoom(){
   if(roomG){scene.remove(roomG);roomG.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
   roomG=new THREE.Group();scene.add(roomG);
   backG=new THREE.Group();leftG=new THREE.Group();rightG=new THREE.Group();roomG.add(backG,leftG,rightG);
-  const hw=R.w/2,hd=R.d/2;wallMat.color.set(R.wall);
-  // Arka duvar
-  wpiece(backG,-hw-T,hw+T,0,H,-hd-T,-hd);wpiece(backG,-hw,hw,0,0.1,-hd,-hd+0.02,trimMat);
-  if(R.type==='garaj'){const gx=-R.w/4,gw=Math.min(1.5,hw-0.3);
-    wpiece(backG,gx-gw,gx+gw,0,2.4,-hd,-hd+0.03,mat('#cfcac1'));
-    for(let y=0.3;y<2.4;y+=0.3)wpiece(backG,gx-gw,gx+gw,y,y+0.03,-hd+0.03,-hd+0.045,mat('#b3ada2'));
-    wpiece(backG,gx-gw-0.08,gx+gw+0.08,2.4,2.48,-hd,-hd+0.05,trimMat);}
-  // Sol duvar ve kapı
-  const dz1=hd-0.45,dz0=dz1-1.0,dh=2.1;
-  wpiece(leftG,-hw-T,-hw,0,H,-hd,hd);
-  wpiece(leftG,-hw,-hw+0.02,0,0.1,-hd,dz0-0.08,trimMat);wpiece(leftG,-hw,-hw+0.02,0,0.1,dz1+0.08,hd,trimMat);
-  wpiece(leftG,-hw,-hw+0.05,0,dh+0.08,dz0-0.08,dz0,trimMat);wpiece(leftG,-hw,-hw+0.05,0,dh+0.08,dz1,dz1+0.08,trimMat);
-  wpiece(leftG,-hw,-hw+0.05,dh,dh+0.08,dz0-0.08,dz1+0.08,trimMat);
-  wpiece(leftG,-hw,-hw+0.04,0,dh,dz0,dz1,mat('#8a5a33'));
-  wpiece(leftG,-hw+0.04,-hw+0.05,1.15,1.95,dz0+0.12,dz1-0.12,mat('#7a4e2c'));wpiece(leftG,-hw+0.04,-hw+0.05,0.15,0.95,dz0+0.12,dz1-0.12,mat('#7a4e2c'));
-  ball(leftG,0.035,'#d4b25a',-hw+0.11,1.0,dz1-0.12);mesh(leftG,new THREE.CylinderGeometry(0.012,0.012,0.07,10),'#d4b25a',-hw+0.075,1.0,dz1-0.12).rotation.z=PI/2;
-  // Sağ duvar ve pencere
-  const small=R.type==='banyo',ww=Math.min(small?1.1:2,R.d-1.6),wz0=Math.max(-hd+0.4,-0.3-ww/2),wz1=wz0+ww,wy0=small?1.3:0.9,wy1=small?2.1:2.3;
-  wpiece(rightG,hw,hw+T,0,wy0,-hd,hd);wpiece(rightG,hw,hw+T,wy1,H,-hd,hd);
-  wpiece(rightG,hw,hw+T,wy0,wy1,-hd,wz0);wpiece(rightG,hw,hw+T,wy0,wy1,wz1,hd);
-  wpiece(rightG,hw-0.02,hw,0,0.1,-hd,hd,trimMat);
-  wpiece(rightG,hw-0.04,hw+T,wy1-0.06,wy1,wz0,wz1,trimMat);wpiece(rightG,hw-0.14,hw+T,wy0-0.04,wy0+0.04,wz0-0.1,wz1+0.1,trimMat);
-  wpiece(rightG,hw-0.04,hw+T,wy0,wy1,wz0,wz0+0.06,trimMat);wpiece(rightG,hw-0.04,hw+T,wy0,wy1,wz1-0.06,wz1,trimMat);
-  const mz=(wz0+wz1)/2;wpiece(rightG,hw+0.04,hw+0.1,wy0,wy1,mz-0.025,mz+0.025,trimMat);wpiece(rightG,hw+0.04,hw+0.1,(wy0+wy1)/2+0.2,(wy0+wy1)/2+0.25,wz0,wz1,trimMat);
-  wpiece(rightG,hw+0.07,hw+0.075,wy0,wy1,wz0,wz1,glassMat);
-  // Zemin ve dış çevre
+  const hw=R.w/2,hd=R.d/2,out=!!ROOM_TYPES[R.type].outdoor;wallMat.color.set(R.wall);let mz=0;
+  if(!out){
+    // Arka duvar
+    wpiece(backG,-hw-T,hw+T,0,H,-hd-T,-hd);wpiece(backG,-hw,hw,0,0.1,-hd,-hd+0.02,trimMat);
+    if(R.type==='garaj'){const gx=-R.w/4,gw=Math.min(1.5,hw-0.3);
+      wpiece(backG,gx-gw,gx+gw,0,2.4,-hd,-hd+0.03,mat('#cfcac1'));
+      for(let y=0.3;y<2.4;y+=0.3)wpiece(backG,gx-gw,gx+gw,y,y+0.03,-hd+0.03,-hd+0.045,mat('#b3ada2'));
+      wpiece(backG,gx-gw-0.08,gx+gw+0.08,2.4,2.48,-hd,-hd+0.05,trimMat);}
+    // Sol duvar ve kapı
+    const dz1=hd-0.45,dz0=dz1-1.0,dh=2.1;
+    wpiece(leftG,-hw-T,-hw,0,H,-hd,hd);
+    wpiece(leftG,-hw,-hw+0.02,0,0.1,-hd,dz0-0.08,trimMat);wpiece(leftG,-hw,-hw+0.02,0,0.1,dz1+0.08,hd,trimMat);
+    wpiece(leftG,-hw,-hw+0.05,0,dh+0.08,dz0-0.08,dz0,trimMat);wpiece(leftG,-hw,-hw+0.05,0,dh+0.08,dz1,dz1+0.08,trimMat);
+    wpiece(leftG,-hw,-hw+0.05,dh,dh+0.08,dz0-0.08,dz1+0.08,trimMat);
+    wpiece(leftG,-hw,-hw+0.04,0,dh,dz0,dz1,mat('#8a5a33'));
+    wpiece(leftG,-hw+0.04,-hw+0.05,1.15,1.95,dz0+0.12,dz1-0.12,mat('#7a4e2c'));wpiece(leftG,-hw+0.04,-hw+0.05,0.15,0.95,dz0+0.12,dz1-0.12,mat('#7a4e2c'));
+    ball(leftG,0.035,'#d4b25a',-hw+0.11,1.0,dz1-0.12);mesh(leftG,new THREE.CylinderGeometry(0.012,0.012,0.07,10),'#d4b25a',-hw+0.075,1.0,dz1-0.12).rotation.z=PI/2;
+    // Sağ duvar ve pencere
+    const small=R.type==='banyo',ww=Math.min(small?1.1:2,R.d-1.6),wz0=Math.max(-hd+0.4,-0.3-ww/2),wz1=wz0+ww,wy0=small?1.3:0.9,wy1=small?2.1:2.3;
+    wpiece(rightG,hw,hw+T,0,wy0,-hd,hd);wpiece(rightG,hw,hw+T,wy1,H,-hd,hd);
+    wpiece(rightG,hw,hw+T,wy0,wy1,-hd,wz0);wpiece(rightG,hw,hw+T,wy0,wy1,wz1,hd);
+    wpiece(rightG,hw-0.02,hw,0,0.1,-hd,hd,trimMat);
+    wpiece(rightG,hw-0.04,hw+T,wy1-0.06,wy1,wz0,wz1,trimMat);wpiece(rightG,hw-0.14,hw+T,wy0-0.04,wy0+0.04,wz0-0.1,wz1+0.1,trimMat);
+    wpiece(rightG,hw-0.04,hw+T,wy0,wy1,wz0,wz0+0.06,trimMat);wpiece(rightG,hw-0.04,hw+T,wy0,wy1,wz1-0.06,wz1,trimMat);
+    mz=(wz0+wz1)/2;wpiece(rightG,hw+0.04,hw+0.1,wy0,wy1,mz-0.025,mz+0.025,trimMat);wpiece(rightG,hw+0.04,hw+0.1,(wy0+wy1)/2+0.2,(wy0+wy1)/2+0.25,wz0,wz1,trimMat);
+    wpiece(rightG,hw+0.07,hw+0.075,wy0,wy1,wz0,wz1,glassMat);
+  }
+  // Zemin, temel ve çevre (evin altı boş kalmasın diye ufka kadar uzanan arazi)
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(R.w,R.d),floorMat);floor.rotation.x=-PI/2;floor.receiveShadow=true;roomG.add(floor);applyFloor();
-  const slab=new THREE.Mesh(new THREE.BoxGeometry(R.w+2*T,0.25,R.d+T),mat('#9c948a'));slab.position.set(0,-0.127,-T/2);roomG.add(slab);
-  mesh(roomG,new THREE.PlaneGeometry(60,60),'#9cc27a',hw+30.5,-0.3,0).rotation.x=-PI/2;
-  for(const[dx,z,s]of[[5,-3,1.2],[7,1,1.5],[9,-1,1],[6,4,1.3]]){cyl(roomG,0.12,0.15,1.6*s,'#6b4a2f',hw+dx,-0.3,z);ball(roomG,0.9*s,'#5a8f3c',hw+dx,1.6*s,z)}
+  const fx=out?0:T,fd=out?0:T/2;
+  const base=new THREE.Mesh(new THREE.BoxGeometry(R.w+2*fx+0.12,0.058,R.d+fx+0.12),mat(out?'#a39a8c':'#c4beb4'));base.position.set(0,-0.031,-fd);base.receiveShadow=true;roomG.add(base);
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(150,64),groundMat);ground.rotation.x=-PI/2;ground.position.y=-0.06;ground.receiveShadow=true;roomG.add(ground);
+  const ring=[[hw+3,-hd+1,'tree',1.1],[hw+5.5,hd-1,'pine',1],[hw+3.5,hd+2.5,'bush',1.4],[-hw-3,-hd+0.5,'pine',1.2],[-hw-4.5,hd-2,'tree',0.9],
+    [-1.5,-hd-3.5,'tree',1.2],[2.5,-hd-5,'pine',1.15],[-hw-2.5,hd+2.5,'bush',1.2],[hw+9,-hd-4,'tree',1.3],[-hw-8,-hd-6,'tree',1.4],[6,-hd-11,'pine',1.3]];
+  for(const[x,z,k,s]of ring){const t=new THREE.Group();CATALOG[k].build(t,CATALOG[k].color);t.position.set(x,-0.06,z);t.scale.setScalar(s);roomG.add(t)}
   // Işıklar
-  const m=Math.max(hw,hd)+2;
+  const m=Math.max(hw,hd)+3;
   for(const l of[mainLight,sunLight]){const c=l.shadow.camera;c.left=-m;c.right=m;c.top=m;c.bottom=-m;c.near=0.5;c.far=60;c.updateProjectionMatrix()}
   mainLight.position.set(3,9,hd+2);mainLight.target.position.set(0,0,0);
   sunLight.position.set(hw+8,6,mz);sunLight.target.position.set(0,0,mz);
@@ -731,18 +839,22 @@ function placePerson(g,dropPoint){
 
 /* ================= Seçim paneli ================= */
 const poseSel=$('poseSel');POSES.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;poseSel.appendChild(o)});
-function syncPersonPanel(){if(!selected)return;const d=selected.userData.data;if(!CATALOG[d.type].person)return;
+function syncPersonPanel(){if(!selected)return;readout();const d=selected.userData.data;if(!CATALOG[d.type].person)return;
   poseSel.value=d.pose;$('skinSel').value=d.skin;$('pantsCol').value=d.pants;$('hairCol').value=d.hair}
+function readout(){if(!selected)return;const d=selected.userData.data;
+  $('rX').textContent=d.x.toFixed(2)+' m';$('rZ').textContent=d.z.toFixed(2)+' m';
+  $('rR').textContent=Math.round(((d.rot*180/PI)%360+360)%360)+'°';$('rY').textContent=d.y.toFixed(2)+' m';$('rS').textContent=Math.round(d.scale*100)+'%'}
 function select(g){
   selected=g||null;if(helper){scene.remove(helper);helper=null}
-  if(!selected){$('sel').style.display='none';return}
-  helper=new THREE.BoxHelper(selected,0xffa31a);scene.add(helper);
+  $('inspector').classList.toggle('active',!!selected);$('inspEmpty').style.display=selected?'none':'block';$('sel').style.display=selected?'block':'none';
+  if(!selected)return;
+  helper=new THREE.BoxHelper(selected,0x2448ff);scene.add(helper);
   const d=selected.userData.data,def=CATALOG[d.type];
-  $('selName').textContent=def.icon+' '+def.name;$('selColor').value=d.color;
+  $('selName').textContent=def.name;$('selColor').value=d.color;
   $('colLbl').textContent=def.person?'Tişört':'Renk';$('personBox').style.display=def.person?'block':'none';
-  syncPersonPanel();$('sel').style.display='block';
+  syncPersonPanel();readout();
 }
-function changed(){if(selected){clampItem(selected);helper&&helper.update()}}
+function changed(){if(selected){clampItem(selected);helper&&helper.update();readout()}}
 function act(f){return()=>{if(!selected)return;f(selected.userData.data,CATALOG[selected.userData.data.type]);changed();record()}}
 const ACT={
   rotL:act((d,def)=>{if(!def.wall)d.rot+=PI/12}),rotR:act((d,def)=>{if(!def.wall)d.rot-=PI/12}),
@@ -763,14 +875,21 @@ poseSel.addEventListener('change',e=>{if(!selected)return;const d=selected.userD
 
 /* ================= Palet ================= */
 const pal=$('palette'),catEls={};
-CATS.forEach(c=>{const det=document.createElement('details');det.innerHTML=`<summary>${c}</summary><div class="grid"></div>`;pal.appendChild(det);catEls[c]=det});
+CATS.forEach(c=>{const det=document.createElement('details');det.innerHTML=`<summary><span>${c}</span><span class="cnt"></span></summary><div class="grid"></div>`;pal.appendChild(det);catEls[c]=det});
+const _sz=new THREE.Vector3();
+function dimText(def){
+  const g=new THREE.Group();def.build(g,def.color,{pants:def.pants,hair:def.hair,skin:DEF_SKIN});g.updateMatrixWorld(true);
+  new THREE.Box3().setFromObject(g).getSize(_sz);g.traverse(o=>{if(o.geometry)o.geometry.dispose()});
+  const cm=v=>Math.round(v*100);return def.cat===C8?cm(_sz.y)+' cm':cm(_sz.x)+'×'+cm(_sz.z);
+}
 Object.entries(CATALOG).forEach(([k,def])=>{
   const b=document.createElement('button');b.className='card';b.dataset.name=def.name.toLocaleLowerCase('tr');
-  b.innerHTML=`<span>${def.icon}</span>${def.name}`;b.title=def.name+' ekle';
+  b.innerHTML=`<span>${def.name}</span><span class="dim">${dimText(def)}</span>`;b.title=def.name+' ekle';
   b.onclick=()=>{const data={type:k,x:(Math.random()-.5)*1.2,z:(Math.random()-.5)*1.2+0.5};if(def.wall){data.z=-99;data.x=(Math.random()-.5)*1.5}
     const g=addNew(data);if(def.person)placePerson(g);select(g);toast(def.name+' eklendi');};
   catEls[def.cat].querySelector('.grid').appendChild(b);
 });
+CATS.forEach(c=>{catEls[c].querySelector('.cnt').textContent=catEls[c].querySelectorAll('.card').length});
 function setPaletteOpen(){const open=ROOM_TYPES[R.type].open;CATS.forEach(c=>catEls[c].open=c===C8?false:open.includes(c))}
 $('search').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase('tr');
   CATS.forEach(c=>{let any=false;catEls[c].querySelectorAll('.card').forEach(b=>{const ok=!q||b.dataset.name.includes(q);b.style.display=ok?'':'none';any=any||ok});
@@ -778,18 +897,18 @@ $('search').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleL
 
 /* ================= Oda sekmeleri ================= */
 const tabs=$('tabs'),menu=$('addMenu');
-Object.entries(ROOM_TYPES).forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t.icon+'  '+t.label;
+Object.entries(ROOM_TYPES).forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t.label;
   b.onclick=()=>{menu.style.display='none';house.rooms.push(makeRoom(k));openRoom(house.rooms.length-1);record();toast(t.label+' eklendi')};menu.appendChild(b)});
 addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&e.target.id!=='addRoom')menu.style.display='none'});
 function renderTabs(){
   tabs.innerHTML='';
   house.rooms.forEach((r,i)=>{const t=document.createElement('div');t.className='tab'+(i===house.cur?' on':'');
-    t.innerHTML=`<span>${ROOM_TYPES[r.type].icon} ${esc(r.name)}</span>`+(house.rooms.length>1?'<button class="x" title="Odayı sil">×</button>':'');
+    t.innerHTML=`<span>${esc(r.name)}</span>`+(house.rooms.length>1?'<button class="x" title="Odayı sil">×</button>':'');
     t.onclick=e=>{if(e.target.classList.contains('x')){if(!confirm(`"${r.name}" silinsin mi? (Ctrl+Z ile geri alabilirsin)`))return;
         house.rooms.splice(i,1);openRoom(Math.min(i,house.rooms.length-1));record();return}
       if(i!==house.cur)openRoom(i)};
     tabs.appendChild(t)});
-  const a=document.createElement('button');a.id='addRoom';a.textContent='＋ Oda ekle';
+  const a=document.createElement('button');a.id='addRoom';a.textContent='+ Alan ekle';
   a.onclick=()=>{const r=a.getBoundingClientRect();menu.style.left=Math.min(r.left,innerWidth-200)+'px';menu.style.top=(r.bottom+4)+'px';menu.style.display=menu.style.display==='block'?'none':'block'};
   tabs.appendChild(a);
 }
@@ -866,7 +985,7 @@ addEventListener('keydown',e=>{
 /* ================= Kamera ================= */
 const controls=new THREE.OrbitControls(camera,cv);
 controls.enableDamping=true;controls.dampingFactor=0.08;controls.minDistance=2;controls.maxPolarAngle=PI/2.05;
-function view(top){
+function view(top){$('v3d').classList.toggle('on',!top);$('vTop').classList.toggle('on',!!top);
   const m=Math.max(R.w,R.d);controls.maxDistance=m*2.8+4;
   if(top){camera.position.set(0,m*1.35+2,0.01);controls.target.set(0,0,0)}
   else{camera.position.set(0.5,m*0.55+0.6,R.d/2+m*0.75+1.2);controls.target.set(0,0.9,-0.3)}
