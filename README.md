@@ -5,7 +5,7 @@ Tarayıcıda çalışan 3D ev tasarım uygulaması. Odalarını oluştur, mobily
 ## Özellikler
 
 - **Birden fazla alan:** Oturma odası, yatak odası, mutfak, banyo / lavabo, garaj ve bahçe ekle. Her alanın boyutu, duvar rengi ve zemini (parke, fayans, mermer, çim, taş, deck…) ayarlanabilir.
-- **95'ten fazla eşya:** Mobilya, elektronik, mutfak, banyo, garaj ve bahçe eşyaları (ağaç, çit, havuz, mangal, şezlong, salıncak…), dekor ürünleri.
+- **90'dan fazla eşya:** Mobilya, elektronik, mutfak, banyo, garaj ve bahçe eşyaları (ağaç, çit, havuz, mangal, şezlong, salıncak…), dekor ürünleri.
 - **Duvar eşyaları:** Pencere, kapı, perde, tablo, ayna, saat, raf ve dolapları duvara yerleştir.
 - **İnsanlar ve hayvanlar:** Kişiyi bir eşyanın üstüne bırak, hareketi otomatik ayarlansın (oturma, TV izleme, yemek yeme, bilgisayarda çalışma, uyuma, yemek yapma, duş alma, tamir yapma, araba sürme…).
 - **Geri al / yinele:** `Ctrl+Z` / `Ctrl+Y`
